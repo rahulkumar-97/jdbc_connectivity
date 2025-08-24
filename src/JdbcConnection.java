@@ -9,7 +9,7 @@ public class JdbcConnection {
             create statement
             execute the statement/ process the results
             close
-         */
+            */
         String url = "jdbc:postgresql://localhost:5432/demo";
         String uname = "postgres";
         String pass = "root";
@@ -18,9 +18,9 @@ public class JdbcConnection {
         System.out.println("Connection Established");
 
         Class.forName("org.postgresql.Driver"); // this statement is optional now.
-        Connection con = DriverManager.getConnection(url,uname,pass);
-        Statement st = con.createStatement();
-        ResultSet rs = st.executeQuery(query);
+        Connection con = DriverManager.getConnection(url,uname,pass);  // create connection
+        Statement st = con.createStatement();  // create a statement
+        ResultSet rs = st.executeQuery(query);  // execute the statement
 //        rs.next();  this line puts the pointer at the start of new row.
 //        String name = rs.getString("sname");
 //        System.out.println("Name of a student is " + name );
