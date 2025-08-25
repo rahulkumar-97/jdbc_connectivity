@@ -10,48 +10,28 @@ public class JdbcConnection {
             execute the statement/ process the results
             close
             */
+
+//        here starts PreparedStatement tutorial
+
+        int sid = 101;  // these variable names can be different from column names in db, just the type of variable should match with db.
+        String sname = "Bella";
+        int marks = 65;
+
         String url = "jdbc:postgresql://localhost:5432/demo";
         String uname = "postgres";
         String pass = "root";
-        String query1 = "select * from student";  // read query
-        String query2 = "insert into student values ('5','John Wick','94' )"; // create query
-        String query3 = "update student set sname='Rahul' where sno='5'"; // update query
-        String query4 = "delete from student where sno='5'"; // delete query
-        System.out.println("Connection Established");
+        String query = "insert into student values(?,?,?)";
 
-        Class.forName("org.postgresql.Driver"); // this statement is optional now.
-        Connection con = DriverManager.getConnection(url,uname,pass);  // create connection
-        Statement st = con.createStatement();  // create a statement
-        ResultSet rs = st.executeQuery(query1);  // here executeQuery method will fetch from db
+        Connection con = DriverManager.getConnection(url,uname,pass);
 
-//        rs.next();  this line puts the pointer at the start of new row.
-//        String name = rs.getString("sname");
-//        System.out.println("Name of a student is " + name );
+        PreparedStatement st = con.prepareStatement(query);
+        st.setInt(1, sid);  // this takes column number and variable name
+        st.setString(2, sname);
+        st.setInt(3, marks);
 
-       /* //Read query
-       while(rs.next()){
-            System.out.print(rs.getInt(1) + " - ");
-            System.out.print(rs.getString(2) + " - ");
-            System.out.println(rs.getInt(3));
-        }*/
-
-
-       /* //Create query
-        st.execute(query2);  //new row is added into db
-       */
-
-       /* //Update query
-        st.execute(query3);  // row 5 is updated
-       */
-
-       /* //delete query
-       st.execute(query4); // row is deleted
-       */
-
-
+        st.execute();
 
         con.close();
-        System.out.println("Connection Closed");
 
 
 
